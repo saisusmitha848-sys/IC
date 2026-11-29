@@ -1,136 +1,189 @@
 import java.sql.*;
 
-import java.sql.*;
-
-public class App1 {
-    public static Connection getConnection() throws Exception {
-        String url = "jdbc:mysql://localhost:3306/student";
-        String username = "root";
-        String pass = "admin@123";
-
-        Connection con = DriverManager.getConnection(url, username, pass);
-        return con;
-    }
-}
-
-class Student{
-    private int studentId;
-    private String studentName;
-    private int age;
+class Employee {
+    private int employeeId;
+    private String employeeName;
+    private String designation;
+    private double salary;
     private String department;
-    private String email;
 
-    Student(int studentId, String studentName, int age, String department, String email) {
-        this.studentId = studentId;
-        this.studentName = studentName;
-        this.age = age;
+    Employee(int employeeId, String employeeName, String designation, double salary, String department) {
+        this.employeeId = employeeId;
+        this.employeeName = employeeName;
+        this.designation = designation;
+        this.salary = salary;
         this.department = department;
-        this.email = email;
     }
 
-    public int getStudentId() {
-        return studentId;
+    public int getEmployeeId() {
+        return employeeId;
     }
 
-    public String getStudentName() {
-        return studentName;
+    public String getEmployeeName() {
+        return employeeName;
     }
 
-    public int getAge() {
-        return age;
+    public String getDesignation() {
+        return designation;
+    }
+
+    public double getSalary() {
+        return salary;
     }
 
     public String getDepartment() {
         return department;
     }
 
-    public String getEmail() {
-        return email;
-    }
-
-    public void setStudentName(String studentName) {
-        this.studentName = studentName;
-    }
-
-    public void setAge(int age) {
-        this.age = age;
-    }
-
-    public void setDepartment(String department) {
-        this.department = department;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
+    public void setSalary(double salary) {
+        this.salary = salary;
     }
 }
-class StudentDAO{
-    public void insertStudent(Student s) {
+
+class EmployeeDAO {
+
+    public void insertEmployee(Employee e) {
         try {
             Connection con = DBConnection.getConnection();
 
-            String query = "INSERT INTO students VALUES(?,?,?,?,?)";
-
+            String query = "INSERT INTO employees VALUES(?,?,?,?,?)";
             PreparedStatement ps = con.prepareStatement(query);
 
-            ps.setInt(1, s.getStudentId());
-            ps.setString(2, s.getStudentName());
-            ps.setInt(3, s.getAge());
-            ps.setString(4, s.getDepartment());
-            ps.setString(5, s.getEmail());
+            ps.setInt(1, e.getEmployeeId());
+            ps.setString(2, e.getEmployeeName());
+            ps.setString(3, e.getDesignation());
+            ps.setDouble(4, e.getSalary());
+            ps.setString(5, e.getDepartment());
 
             int result = ps.executeUpdate();
 
             if (result > 0) {
-                System.out.println("Student inserted successfully");
+                System.out.println("Employee inserted successfully");
             }
 
             con.close();
-        } catch (Exception e) {
-            System.out.println(e);
+        }
+        catch (Exception ex) {
+            System.out.println(ex);
         }
     }
 
-    public void displayStudents() {
+    public void searchEmployee(int id) {
         try {
             Connection con = DBConnection.getConnection();
 
-            String query = "SELECT * FROM students";
-
+            String query = "SELECT * FROM employees WHERE employeeId=?";
             PreparedStatement ps = con.prepareStatement(query);
+
+            ps.setInt(1, id);
 
             ResultSet rs = ps.executeQuery();
 
-            while (rs.next()) {
-                System.out.println("Student ID: " + rs.getInt("studentId"));
-                System.out.println("Student Name: " + rs.getString("studentName"));
-                System.out.println("Age: " + rs.getInt("age"));
+            if (rs.next()) {
+                System.out.println("Employee ID: " + rs.getInt("employeeId"));
+                System.out.println("Employee Name: " + rs.getString("employeeName"));
+                System.out.println("Designation: " + rs.getString("designation"));
+                System.out.println("Salary: " + rs.getDouble("salary"));
                 System.out.println("Department: " + rs.getString("department"));
-                System.out.println("Email: " + rs.getString("email"));
-                System.out.println("-------------------------");
+            }
+            else {
+                System.out.println("Employee not found");
             }
 
             con.close();
-        } catch (Exception e) {
-            System.out.println(e);
         }
-    }}
+        catch (Exception ex) {
+            System.out.println(ex);
+        }
+    }
 
-class Main {
+    public void updateSalary(int id, double salary) {
+        try {
+            Connection con = DBConnection.getConnection();
+
+            String query = "UPDATE employees SET salary=? WHERE employeeId=?";
+            PreparedStatement ps = con.prepareStatement(query);
+
+            ps.setDouble(1, salary);
+            ps.setInt(2, id);
+
+            int result = ps.executeUpdate();
+
+            if (result > 0) {
+                System.out.println("Salary updated successfully");
+            }
+            else {
+                System.out.println("Employee not found");
+            }
+
+            con.close();
+        }
+        catch (Exception ex) {
+            System.out.println(ex);
+        }
+    }
+
+    public void updateSalary(int id, int percentage) {
+        try {
+            Connection con = DBConnection.getConnection();
+
+            String query = "UPDATE employees SET salary=salary+(salary*?/100) WHERE employeeId=?";
+            PreparedStatement ps = con.prepareStatement(query);
+
+            ps.setInt(1, percentage);
+            ps.setInt(2, id);
+
+            int result = ps.executeUpdate();
+
+            if (result > 0) {
+                System.out.println("Salary increased by " + percentage + "%");
+            }
+            else {
+                System.out.println("Employee not found");
+            }
+
+            con.close();
+        }
+        catch (Exception ex) {
+            System.out.println(ex);
+        }
+    }
+}
+
+class DBConnection {
+    public static Connection getConnection() throws Exception {
+        String url = "jdbc:mysql://localhost:3306/registration_form";
+        String username = "root";
+        String pass = "Komala@2126";
+
+        return DriverManager.getConnection(url, username, pass);
+    }
+}
+
+public class App1 {
     public static void main(String[] args) {
 
-        StudentDAO dao = new StudentDAO();
+        EmployeeDAO dao = new EmployeeDAO();
 
-        Student s1 = new Student(1, "Komala", 20, "AI&DS", "komala@gmail.com");
-        Student s2 = new Student(2, "Rahul", 21, "CSE", "rahul@gmail.com");
-        Student s3 = new Student(3, "Priya", 20, "ECE", "priya@gmail.com");
+        Employee e1 = new Employee(101, "Komala", "Developer", 30000, "IT");
+        Employee e2 = new Employee(102, "Rahul", "Manager", 50000, "HR");
+        Employee e3 = new Employee(103, "Priya", "Tester", 25000, "IT");
 
-        dao.insertStudent(s1);
-        dao.insertStudent(s2);
-        dao.insertStudent(s3);
+        dao.insertEmployee(e1);
+        dao.insertEmployee(e2);
+        dao.insertEmployee(e3);
 
-        System.out.println("\nStudent Details:");
+        System.out.println("\nSearch Employee:");
+        dao.searchEmployee(101);
 
-        dao.displayStudents();
+        System.out.println("\nUpdate Salary:");
+        dao.updateSalary(101, 40000.0);
+
+        System.out.println("\nIncrease Salary by Percentage:");
+        dao.updateSalary(102, 10);
+
+        System.out.println("\nUpdated Employee Details:");
+        dao.searchEmployee(101);
+        dao.searchEmployee(102);
     }
 }

@@ -4,7 +4,7 @@ class DBConnection {
     public static Connection getConnection() throws Exception {
         String url = "jdbc:mysql://localhost:3306/registration_form";
         String username = "root";
-        String pass = "your_password";
+        String pass = "admin@123";
 
         return DriverManager.getConnection(url, username, pass);
     }
