@@ -1,5 +1,5 @@
-7th one
 import java.sql.*;
+
 class DBConnection{
     static Connection getConnection() throws Exception{
         return DriverManager.getConnection("jdbc:mysql://localhost:3306/registration_form","root","Komala@2126");
