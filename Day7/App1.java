@@ -2,7 +2,7 @@ import java.sql.*;
 
 import java.sql.*;
 
-public class App {
+public class App1 {
     public static Connection getConnection() throws Exception {
         String url = "jdbc:mysql://localhost:3306/student";
         String username = "root";
