@@ -1,0 +1,6 @@
+Layer         Responsibility
+Model      -   Stores student data
+database   -   connects java with mysql
+dao        -   sql databases operation  (prepared stmts)
+service    -   contains application/bussiness logic  (appplication of pro)
+main       -   provides application entry point   
