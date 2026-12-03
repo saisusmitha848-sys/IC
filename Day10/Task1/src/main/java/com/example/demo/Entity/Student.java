@@ -1,6 +1,9 @@
 package com.example.demo.Entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDate;
 
 @Entity
@@ -12,18 +15,24 @@ public class Student {
     private int id;
 
     @Column(name = "student_name", nullable = false, length = 100)
+    @NotBlank
     private String studentName;
 
     @Column(unique = true, nullable = false, length = 100)
+    @NotBlank
+    @Email
     private String email;
 
     @Column(name = "phone_number", nullable = false, length = 15)
+    @NotBlank
     private String phoneNumber;
 
     @Column(nullable = false, length = 50)
+    @NotBlank
     private String department;
 
     @Column(name = "year", nullable = false)
+    @Min(1)
     private int year;
 
     private LocalDate admissionDate;

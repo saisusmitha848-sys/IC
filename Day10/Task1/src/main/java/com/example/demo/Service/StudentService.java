@@ -2,8 +2,12 @@ package com.example.demo.Service;
 
 import com.example.demo.DAO.StudentDAO;
 import com.example.demo.Entity.Student;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class StudentService {
@@ -16,8 +20,9 @@ public class StudentService {
 
     public Student addStudent(Student student) {
         if (dao.existsByEmail(student.getEmail())) {
-            throw new RuntimeException("Email already exists");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already exists");
         }
+        student.setId(0);
         return dao.save(student);
     }
 
@@ -28,19 +33,25 @@ public class StudentService {
     public Student getStudentById(int id) {
         return dao.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("Student not found"));
+                        new ResponseStatusException(HttpStatus.NOT_FOUND, "Student not found"));
     }
 
     public Student updateStudent(int id, Student student) {
         Student old = getStudentById(id);
 
-        if (!old.getEmail().equals(student.getEmail())
+        if (!Objects.equals(old.getEmail(), student.getEmail())
                 && dao.existsByEmail(student.getEmail())) {
-            throw new RuntimeException("Email already exists");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already exists");
         }
 
-        student.setId(id);
-        return dao.save(student);
+        old.setStudentName(student.getStudentName());
+        old.setEmail(student.getEmail());
+        old.setPhoneNumber(student.getPhoneNumber());
+        old.setDepartment(student.getDepartment());
+        old.setYear(student.getYear());
+        old.setAdmissionDate(student.getAdmissionDate());
+        old.setFeeStatus(student.getFeeStatus());
+        return dao.save(old);
     }
 
     public String deleteStudent(int id) {

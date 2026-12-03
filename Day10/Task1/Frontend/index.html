@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🎓</div>
+            <div>
+                <h2>EduManage</h2>
+                <small>STUDENT PORTAL</small>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a href="#" class="nav-link active" onclick="showSection('dashboard',this)">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#students" class="nav-link" onclick="showSection('students',this)">
+                <span>👨‍🎓</span> Students
+            </a>
+
+            <a href="#departments" class="nav-link" onclick="showSection('departments',this)">
+                <span>🏢</span> Departments
+            </a>
+
+            <a href="#fees" class="nav-link" onclick="showSection('fees',this)">
+                <span>💳</span> Fee Management
+            </a>
+
+            <a href="#reports" class="nav-link" onclick="showSection('reports',this)">
+                <span>📊</span> Reports
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div>💡</div>
+                <h3>Need Help?</h3>
+                <p>Manage your students easily with EduManage.</p>
+                <button onclick="alert('Contact your administrator for help!')">
+                    Get Support
+                </button>
+            </div>
+
+            <div class="profile">
+                <div class="avatar admin-avatar">SS</div>
+                <div>
+                    <h4>Admin User</h4>
+                    <small>Administrator</small>
+                </div>
+                <span>⋮</span>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <h2 id="pageTitle">Dashboard Overview</h2>
+                <p>Welcome back! Here's what's happening today.</p>
+            </div>
+
+            <div class="top-actions">
+                <div class="date">📅 December 03, 2026</div>
+                <button class="notification">🔔</button>
+                <div class="avatar top-avatar">SS</div>
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="welcome-tag">WELCOME BACK 👋</span>
+                    <h1>Manage Your Students<br>Smartly & Easily</h1>
+                    <p>Everything you need to manage student information in one place.</p>
+                    <button onclick="loadStudents()">Explore Students →</button>
+                </div>
+                <div class="banner-art">🎓</div>
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon purple">👨‍🎓</div>
+                        <span class="trend">● LIVE DATA</span>
+                    </div>
+                    <p>Total Students</p>
+                    <h2 id="total">0</h2>
+                    <small>Registered students</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon green">✓</div>
+                        <span class="trend">FEES</span>
+                    </div>
+                    <p>Fees Paid</p>
+                    <h2 id="paid">0</h2>
+                    <small>Successfully paid</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon orange">⌛</div>
+                        <span class="trend">FEES</span>
+                    </div>
+                    <p>Pending Fees</p>
+                    <h2 id="pending">0</h2>
+                    <small>Payment pending</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon blue">🏢</div>
+                        <span class="trend">ACADEMICS</span>
+                    </div>
+                    <p>Departments</p>
+                    <h2 id="departments">0</h2>
+                    <small>Active departments</small>
+                </div>
+
+            </div>
+
+
+            <!-- STUDENT TABLE -->
+            <div class="content-card" id="students">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>Student Information</h2>
+                        <p>View and manage registered student records.</p>
+                    </div>
+
+                    <button class="refresh-btn" onclick="loadStudents()">
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+
+                <div class="filters">
+
+                    <input type="text"
+                        id="search"
+                        placeholder="🔍 Search by name, ID or department..."
+                        oninput="searchStudents()">
+
+                    <select id="departmentFilter" onchange="searchStudents()">
+                        <option value="">All Departments</option>
+                    </select>
+
+                    <select id="feeFilter" onchange="searchStudents()">
+                        <option value="">All Fee Status</option>
+                        <option value="Paid">Paid</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>STUDENT</th>
+                                <th>ID</th>
+                                <th>DEPARTMENT</th>
+                                <th>YEAR</th>
+                                <th>FEE STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentTable">
+
+                            <tr>
+                                <td colspan="6" class="empty">
+                                    Click Refresh to load students
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="table-footer">
+                    <span id="recordCount">Showing 0 students</span>
+                    <span>Student Management System</span>
+                </div>
+
+                <p id="message"></p>
+
+            </div>
+
+
+            <!-- DEPARTMENT SECTION -->
+            <div class="content-card" id="departmentsSection">
+                <div class="section-header">
+                    <div>
+                        <h2>Department Overview</h2>
+                        <p>Departments represented in student records.</p>
+                    </div>
+                </div>
+                <div class="department-grid" id="departmentCards">
+                    <p>Load students to view departments.</p>
+                </div>
+            </div>
+
+
+            <!-- FEES SECTION -->
+            <div class="content-card" id="feesSection">
+                <div class="section-header">
+                    <div>
+                        <h2>Fee Management</h2>
+                        <p>Monitor student fee payment status.</p>
+                    </div>
+                </div>
+                <div class="fee-summary">
+                    <div><span>Paid</span><strong id="feePaid">0</strong></div>
+                    <div><span>Pending</span><strong id="feePending">0</strong></div>
+                </div>
+            </div>
+
+
+            <!-- REPORTS SECTION -->
+            <div class="content-card" id="reportsSection">
+                <div class="section-header">
+                    <div>
+                        <h2>Student Reports</h2>
+                        <p>Download your student records.</p>
+                    </div>
+                </div>
+                <button class="download-btn" onclick="exportCSV()">
+                    ⬇ Download Student Report
+                </button>
+            </div>
+
+        </section>
+
+
+        <footer>
+            © 2026 EduManage | Designed with ❤️ for Smart Education
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- STUDENT DETAILS MODAL -->
+<div class="modal" id="studentModal">
+
+    <div class="modal-box">
+
+        <button class="close" onclick="closeModal()">×</button>
+
+        <div class="modal-avatar" id="modalAvatar">S</div>
+
+        <h2 id="modalName">Student Name</h2>
+        <p class="modal-subtitle">Student Profile Details</p>
+
+        <div class="detail-list" id="studentDetails"></div>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+
+package com.example.demo.Controller;
+
+import java.util.List;
+
+import jakarta.validation.Valid;
+
+import org.springframework.web.bind.annotation.*;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+
+import com.example.demo.Model.StudentEntity;
+import com.example.demo.Service.StudentService;
+
+@CrossOrigin(origins = "*")
+@RestController
+@RequestMapping("/api/products")
+public class StudentController {
+
+    public final StudentService service;
+
+    public StudentController(StudentService service) {
+        this.service = service;
+    }
+
+  
+    @PostMapping
+    public ResponseEntity<StudentEntity> addStudent(
+            @Valid @RequestBody StudentEntity product) {
+        return new ResponseEntity<>(
+            service.addStudent(product), HttpStatus.CREATED);
+    }
+
+    
+    @GetMapping
+    public List<StudentEntity> getStud() {
+        return service.getAllStudents();
+    }
+
+ 
+    @GetMapping("/{id}")
+    public StudentEntity getbyid(@PathVariable int id) {
+        return service.getStudByid(id);
+    }
+
+   
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deletestud(@PathVariable int id) {
+        service.delstudybyid(id);
+        return ResponseEntity.ok("Product Deleted Successfully");
+    }
+
+   
+    @PutMapping("/{id}")
+    public StudentEntity updStud(
+            @PathVariable int id,
+            @Valid @RequestBody StudentEntity product) {
+        return service.updateStud(id, product);
+    }
+
+    @GetMapping("/category/{category}")
+    public List<StudentEntity> getCategory(
+            @PathVariable String category) {
+        return service.getByCategory(category);
+    }
+
+    
+    @GetMapping("/brand/{brand}")
+    public List<StudentEntity> getBrand(
+            @PathVariable String brand) {
+        return service.getByBrand(brand);
+    }
+
+   
+    @GetMapping("/low-stock/{quantity}")
+    public List<StudentEntity> getLowStock(
+            @PathVariable int quantity) {
+        return service.getLowStock(quantity);
+    }
+
+  
+    @GetMapping("/available")
+    public List<StudentEntity> getAvailable() {
+        return service.getAvailable();
+    }
+}
