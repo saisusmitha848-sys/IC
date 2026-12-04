@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="logo">✦ EMPLOYEE<span>HUB</span></div>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <a class="menu active" href="#">▦ &nbsp; Dashboard</a>
+    <a class="menu" href="#employees">♙ &nbsp; Employees</a>
+    <a class="menu" href="#addEmployee">＋ &nbsp; Add Employee</a>
+
+    <div class="sidebar-bottom">
+        <div class="profile">
+            <div class="avatar">AD</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>HR Manager</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main class="main">
+
+    <header>
+        <div>
+            <h1>Dashboard Overview</h1>
+            <p>Welcome back! Here's what's happening in your company.</p>
+        </div>
+        <button class="add-btn" onclick="openForm()">＋ Add Employee</button>
+    </header>
+
+    <section class="stats">
+
+        <div class="stat-card purple">
+            <div class="stat-icon">♙</div>
+            <p>Total Employees</p>
+            <h2 id="totalEmployees">0</h2>
+            <small>Registered employees</small>
+        </div>
+
+        <div class="stat-card green">
+            <div class="stat-icon">✓</div>
+            <p>Active Employees</p>
+            <h2 id="activeEmployees">0</h2>
+            <small>Currently working</small>
+        </div>
+
+        <div class="stat-card orange">
+            <div class="stat-icon">▦</div>
+            <p>Departments</p>
+            <h2 id="totalDepartments">0</h2>
+            <small>Available departments</small>
+        </div>
+
+        <div class="stat-card blue">
+            <div class="stat-icon">₹</div>
+            <p>Total Salary</p>
+            <h2 id="totalSalary">₹0</h2>
+            <small>Monthly payroll</small>
+        </div>
+
+    </section>
+
+    <section class="employee-section" id="employees">
+
+        <div class="section-heading">
+            <div>
+                <h2>Employee Directory</h2>
+                <p>Manage and monitor your employees</p>
+            </div>
+            <button class="refresh-btn" onclick="loadEmployees()">↻ Refresh</button>
+        </div>
+
+        <div class="filters">
+            <input type="text" id="searchInput"
+                   placeholder="⌕ Search name, email or department..."
+                   oninput="displayEmployees()">
+
+            <select id="statusFilter" onchange="displayEmployees()">
+                <option value="ALL">All Status</option>
+                <option value="ACTIVE">Active</option>
+                <option value="INACTIVE">Inactive</option>
+            </select>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>EMPLOYEE</th>
+                        <th>DESIGNATION</th>
+                        <th>DEPARTMENT</th>
+                        <th>SALARY</th>
+                        <th>JOINING DATE</th>
+                        <th>STATUS</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody id="employeeTable">
+                    <tr>
+                        <td colspan="7" class="empty">Loading employees...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-footer">
+            <span id="employeeCount">Showing 0 employees</span>
+            <span>Employee Management System</span>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- ADD / UPDATE EMPLOYEE FORM -->
+
+<div class="modal" id="employeeModal">
+    <div class="modal-box">
+
+        <div class="modal-heading">
+            <div>
+                <h2 id="formTitle">Add New Employee</h2>
+                <p>Enter employee information below</p>
+            </div>
+            <button class="close-btn" onclick="closeForm()">✕</button>
+        </div>
+
+        <form id="employeeForm">
+
+            <input type="hidden" id="employeeId">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Employee Name</label>
+                    <input type="text" id="employeeName" required
+                           placeholder="Enter full name">
+                </div>
+
+                <div class="field">
+                    <label>Email Address</label>
+                    <input type="email" id="email" required
+                           placeholder="Enter email">
+                </div>
+
+                <div class="field">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phoneNumber" required
+                           placeholder="Enter phone number">
+                </div>
+
+                <div class="field">
+                    <label>Designation</label>
+                    <input type="text" id="designation" required
+                           placeholder="e.g. Java Developer">
+                </div>
+
+                <div class="field">
+                    <label>Department</label>
+                    <input type="text" id="department" required
+                           placeholder="e.g. Computer">
+                </div>
+
+                <div class="field">
+                    <label>Salary (₹)</label>
+                    <input type="number" id="salary" required min="0"
+                           placeholder="Enter salary">
+                </div>
+
+                <div class="field">
+                    <label>Joining Date</label>
+                    <input type="date" id="joiningDate" required>
+                </div>
+
+                <div class="field">
+                    <label>Employment Status</label>
+                    <select id="employmentStatus" required>
+                        <option value="ACTIVE">ACTIVE</option>
+                        <option value="INACTIVE">INACTIVE</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-buttons">
+                <button type="button" class="cancel-btn"
+                        onclick="closeForm()">Cancel</button>
+                <button type="submit" class="save-btn" id="saveBtn">
+                    Save Employee
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Service Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">🚗 VehicleCare</div>
+        <nav>Vehicle Service Center Management</nav>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <h1>Vehicle Service Dashboard</h1>
+                <p>Manage and monitor all customer vehicle service records.</p>
+            </div>
+            <button class="refresh-btn" onclick="loadServices()">
+                ↻ Refresh Data
+            </button>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Total Services</p>
+                <h2 id="totalCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending Services</p>
+                <h2 id="pendingCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>In Progress</p>
+                <h2 id="progressCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Completed</p>
+                <h2 id="completedCount">0</h2>
+            </div>
+        </section>
+
+        <section class="table-section">
+
+            <div class="table-heading">
+                <div>
+                    <h2>Vehicle Service Records</h2>
+                    <p>Existing records retrieved from the database</p>
+                </div>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search customer or vehicle..."
+                >
+            </div>
+
+            <div id="message"></div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer Name</th>
+                            <th>Phone Number</th>
+                            <th>Vehicle Number</th>
+                            <th>Vehicle Model</th>
+                            <th>Service Type</th>
+                            <th>Charge (₹)</th>
+                            <th>Service Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="serviceTable">
+                        <tr>
+                            <td colspan="9">Loading records...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <span id="recordCount">Showing 0 records</span>
+                <span>VehicleCare Management System</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 VehicleCare | Vehicle Service Center Management System
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

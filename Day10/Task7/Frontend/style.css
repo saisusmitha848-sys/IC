@@ -1,0 +1,169 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f1f4f9;
+    padding: 30px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1500px;
+    margin: auto;
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+}
+
+header {
+    background-color: #263b65;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+
+header p {
+    color: #dce5f5;
+}
+
+.top-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 25px 0;
+}
+
+.top-section h2 {
+    color: #263b65;
+}
+
+button {
+    background-color: #263b65;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background-color: #405d91;
+}
+
+.search-section {
+    margin-bottom: 20px;
+}
+
+.search-section input {
+    width: 350px;
+    max-width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-section input:focus {
+    border-color: #263b65;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1050px;
+}
+
+thead {
+    background-color: #263b65;
+    color: white;
+}
+
+th, td {
+    padding: 14px 12px;
+    text-align: center;
+    border: 1px solid #ddd;
+    font-size: 13px;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f2f5fa;
+}
+
+tbody tr:hover {
+    background-color: #e5edfa;
+}
+
+.status {
+    padding: 6px 10px;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.confirmed {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.cancelled {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.pending {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+#message {
+    text-align: center;
+    margin-top: 20px;
+    color: #d9534f;
+    font-weight: bold;
+}
+
+footer {
+    margin-top: 30px;
+    padding: 15px;
+    text-align: center;
+    background-color: #263b65;
+    color: white;
+    border-radius: 5px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    .top-section {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+}

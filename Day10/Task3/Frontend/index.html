@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2 class="logo">✦ PRODUCT<span>HUB</span></h2>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a href="#" class="active">▦ &nbsp; Dashboard</a>
+            <a href="#products">♙ &nbsp; Products</a>
+            <a href="#products">▤ &nbsp; Inventory</a>
+        </nav>
+
+        <div class="profile">
+            <div class="avatar">AD</div>
+            <div>
+                <h4>Administrator</h4>
+                <p>Product Manager</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="top-header">
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p>Welcome back! Here's what's happening with your inventory.</p>
+            </div>
+
+            <button class="add-btn" onclick="refreshProducts()">
+                ↻ Refresh Products
+            </button>
+        </header>
+
+        <!-- STATISTICS CARDS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">♙</div>
+                <p>Total Products</p>
+                <h2 id="totalProducts">0</h2>
+                <small>Registered products</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <p>Available Products</p>
+                <h2 id="availableProducts">0</h2>
+                <small>Currently available</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">▦</div>
+                <p>Categories</p>
+                <h2 id="totalCategories">0</h2>
+                <small>Available categories</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">₹</div>
+                <p>Inventory Value</p>
+                <h2 id="inventoryValue">₹0</h2>
+                <small>Total stock value</small>
+            </div>
+
+        </section>
+
+        <!-- PRODUCT DIRECTORY -->
+        <section class="product-section" id="products">
+
+            <div class="section-header">
+                <div>
+                    <h2>Product Directory</h2>
+                    <p>Manage and monitor your products</p>
+                </div>
+
+                <button class="refresh-btn" onclick="refreshProducts()">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <!-- SEARCH AND FILTER -->
+            <div class="filters">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="⌕ Search product, brand, supplier or category..."
+                >
+
+                <select id="statusFilter">
+                    <option value="all">All Status</option>
+                    <option value="true">Available</option>
+                    <option value="false">Unavailable</option>
+                </select>
+            </div>
+
+            <!-- PRODUCT TABLE -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>PRODUCT</th>
+                            <th>BRAND</th>
+                            <th>CATEGORY</th>
+                            <th>PRICE</th>
+                            <th>QUANTITY</th>
+                            <th>SUPPLIER</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="productTable">
+                        <tr>
+                            <td colspan="7" class="loading">
+                                Loading products...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <span id="productCount">Showing 0 products</span>
+                <span>ProductHub Dashboard</span>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

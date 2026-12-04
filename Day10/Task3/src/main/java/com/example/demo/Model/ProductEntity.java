@@ -1,44 +1,39 @@
-
 package com.example.demo.Model;
 
-import jakarta.persistence.*;
-import jakarta.validation.constraints.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 
 @Entity
-@Table(name = "products")
-public class StudentEntity {
+@Table (name = "products")
+public class ProductEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
     @NotBlank
-    @Column(nullable = false, length = 100)
     private String productName;
 
     @NotBlank
-    @Column(nullable = false, length = 50)
     private String category;
 
     private String brand;
 
-    @NotNull
-    @DecimalMin(value = "0.01")
-    private Double price;
+    @Positive
+    private double price;
 
-    @NotNull
-    @Min(0)
-    private Integer quantity;
+    @PositiveOrZero
+    private int quantity;
 
     private String supplierName;
 
-    private Boolean availability;
-
-    @PrePersist
-    @PreUpdate
-    public void updateAvailability() {
-        availability = quantity != null && quantity > 0;
-    }
+    private boolean availability;
 
     public int getId() {
         return id;
@@ -72,19 +67,19 @@ public class StudentEntity {
         this.brand = brand;
     }
 
-    public Double getPrice() {
+    public double getPrice() {
         return price;
     }
 
-    public void setPrice(Double price) {
+    public void setPrice(double price) {
         this.price = price;
     }
 
-    public Integer getQuantity() {
+    public int getQuantity() {
         return quantity;
     }
 
-    public void setQuantity(Integer quantity) {
+    public void setQuantity(int quantity) {
         this.quantity = quantity;
     }
 
@@ -96,11 +91,11 @@ public class StudentEntity {
         this.supplierName = supplierName;
     }
 
-    public Boolean getAvailability() {
+    public boolean isAvailability() {
         return availability;
     }
 
-    public void setAvailability(Boolean availability) {
+    public void setAvailability(boolean availability) {
         this.availability = availability;
     }
 }
