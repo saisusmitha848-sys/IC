@@ -1,184 +1,427 @@
 
-const API_URL = "http://localhost:3010/api/vehicle-services";
+const API = "http://localhost:4141/api/vehicle-services";
 
-let allServices = [];
+let services = [];
 
-// Load existing services from backend
-async function loadServices() {
+const $ = id => document.getElementById(id);
 
-    const table = document.getElementById("serviceTable");
-    const message = document.getElementById("message");
+// API CONNECTION
+async function api(url, method = "GET", data = null) {
 
-    table.innerHTML = `
-        <tr>
-            <td colspan="9">Loading records...</td>
-        </tr>
-    `;
+    const options = {
+        method: method,
+        headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        }
+    };
 
-    message.textContent = "";
+    if (data !== null) {
+        options.body = JSON.stringify(data);
+    }
+
+    let response;
 
     try {
-
-        const response = await fetch(API_URL);
-
-        if (!response.ok) {
-            throw new Error("Unable to fetch vehicle services");
-        }
-
-        const data = await response.json();
-
-        if (!Array.isArray(data)) {
-            throw new Error("Invalid API response format");
-        }
-
-        allServices = data;
-
-        displayServices(allServices);
-        updateStatistics(allServices);
-
-        message.textContent = "Data loaded successfully!";
-        message.className = "success";
-
+        response = await fetch(url, options);
     } catch (error) {
+        throw new Error(
+            "Backend connection failed! Start Spring Boot on port 4141."
+        );
+    }
 
-        table.innerHTML = `
-            <tr>
-                <td colspan="9">No records available or server connection failed.</td>
-            </tr>
-        `;
+    const result = await response.text();
 
-        message.textContent =
-            "Error: " + error.message +
-            ". Check whether your Spring Boot server is running.";
+    if (!response.ok) {
+        let message = result;
 
-        message.className = "error";
+        try {
+            const json = JSON.parse(result);
+            message = json.message || json.error || result;
+        } catch (e) {}
 
-        updateStatistics([]);
-        console.error(error);
+        throw new Error(message || `HTTP Error ${response.status}`);
+    }
+
+    if (!result) return null;
+
+    try {
+        return JSON.parse(result);
+    } catch (e) {
+        return result;
     }
 }
 
-// Display records in HTML table
-function displayServices(services) {
+// NOTIFICATION
+function notify(message, type = "success") {
 
-    const table = document.getElementById("serviceTable");
+    const box = $("message");
 
-    table.innerHTML = "";
+    box.textContent = message;
+    box.className = "message " + type;
 
-    if (services.length === 0) {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
 
-        table.innerHTML = `
-            <tr>
-                <td colspan="9">No vehicle service records found.</td>
-            </tr>
-        `;
+// FORM DATA
+function getFormData() {
 
-        document.getElementById("recordCount").textContent =
-            "Showing 0 records";
+    return {
+        customerName: $("customerName").value.trim(),
+        phoneNumber: $("phoneNumber").value.trim(),
+        vehicleNumber: $("vehicleNumber").value.trim().toUpperCase(),
+        vehicleModel: $("vehicleModel").value.trim(),
+        serviceType: $("serviceType").value,
+        serviceCharge: Number($("serviceCharge").value),
+        serviceDate: $("serviceDate").value || null,
+        serviceStatus: $("serviceStatus").value
+    };
+}
+
+// VALIDATION
+function validate(data) {
+
+    if (!data.customerName || !data.vehicleNumber) {
+        throw new Error("Customer name and vehicle number are required.");
+    }
+
+    if (!data.serviceCharge && data.serviceCharge !== 0 ||
+        data.serviceCharge < 0 || !Number.isFinite(data.serviceCharge)) {
+        throw new Error("Enter a valid service charge.");
+    }
+
+    if (data.phoneNumber &&
+        !/^[0-9]{10}$/.test(data.phoneNumber)) {
+        throw new Error("Enter a valid 10-digit phone number.");
+    }
+
+    if (!["PENDING", "IN_PROGRESS", "COMPLETED"].includes(data.serviceStatus)) {
+        throw new Error("Select a valid service status.");
+    }
+}
+
+// POST - ADD SERVICE
+$("serviceFormElement").addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const button = $("saveBtn");
+
+    button.disabled = true;
+    button.textContent = "Saving...";
+
+    try {
+
+        const data = getFormData();
+
+        validate(data);
+
+        const result = await api(API, "POST", data);
+
+        notify(
+            "Vehicle service added successfully! Service ID: " + result.id
+        );
+
+        resetForm();
+        await getServices();
+
+    } catch (error) {
+
+        notify(error.message, "error");
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "+ Add Service";
+    }
+});
+
+// GET - ALL SERVICES
+async function getServices() {
+
+    try {
+
+        services = await api(API);
+
+        displayServices(services);
+        updateStats(services);
+
+    } catch (error) {
+
+        notify(error.message, "error");
+
+        $("serviceData").innerHTML =
+            `<tr><td colspan="10">${escapeHTML(error.message)}</td></tr>`;
+    }
+}
+
+// DISPLAY SERVICES
+function displayServices(data) {
+
+    $("recordCount").textContent =
+        data.length + (data.length === 1 ? " record" : " records");
+
+    if (!data || data.length === 0) {
+
+        $("serviceData").innerHTML =
+            `<tr><td colspan="10">No service records found.</td></tr>`;
 
         return;
     }
 
-    services.forEach(service => {
+    $("serviceData").innerHTML = data.map(s => {
 
-        const status = (service.serviceStatus || "").toUpperCase();
+        const status = (s.serviceStatus || "PENDING").toUpperCase();
 
-        let statusClass = "";
+        return `
+        <tr>
+            <td>#${s.id}</td>
+            <td>${escapeHTML(s.customerName)}</td>
+            <td>${escapeHTML(s.phoneNumber || "-")}</td>
+            <td><strong>${escapeHTML(s.vehicleNumber)}</strong></td>
+            <td>${escapeHTML(s.vehicleModel || "-")}</td>
+            <td>${escapeHTML(s.serviceType || "-")}</td>
+            <td>₹${Number(s.serviceCharge || 0).toFixed(2)}</td>
+            <td>${escapeHTML(s.serviceDate || "-")}</td>
 
-        if (status === "PENDING") {
-            statusClass = "pending";
-        } else if (status === "IN_PROGRESS") {
-            statusClass = "in-progress";
-        } else if (status === "COMPLETED") {
-            statusClass = "completed";
+            <td>
+                <span class="status ${status}">
+                    ${escapeHTML(status.replace("_", " "))}
+                </span>
+            </td>
+
+            <td>
+                <button class="action-btn edit"
+                    onclick="editService(${s.id})">Edit</button>
+
+                <button class="action-btn delete"
+                    onclick="deleteService(${s.id})">Delete</button>
+            </td>
+        </tr>`;
+
+    }).join("");
+}
+
+// SAFE HTML
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[c]);
+}
+
+// DASHBOARD STATISTICS
+function updateStats(data) {
+
+    $("total").textContent = data.length;
+
+    $("pending").textContent = data.filter(
+        s => s.serviceStatus?.toUpperCase() === "PENDING"
+    ).length;
+
+    $("progress").textContent = data.filter(
+        s => s.serviceStatus?.toUpperCase() === "IN_PROGRESS"
+    ).length;
+
+    $("completed").textContent = data.filter(
+        s => s.serviceStatus?.toUpperCase() === "COMPLETED"
+    ).length;
+}
+
+// GET BY ID - EDIT SERVICE
+async function editService(id) {
+
+    try {
+
+        const s = await api(`${API}/${id}`);
+
+        $("serviceId").value = s.id;
+        $("customerName").value = s.customerName || "";
+        $("phoneNumber").value = s.phoneNumber || "";
+        $("vehicleNumber").value = s.vehicleNumber || "";
+        $("vehicleModel").value = s.vehicleModel || "";
+        $("serviceType").value = s.serviceType || "";
+        $("serviceCharge").value = s.serviceCharge ?? "";
+        $("serviceDate").value = s.serviceDate || "";
+        $("serviceStatus").value = s.serviceStatus || "PENDING";
+
+        $("saveBtn").hidden = true;
+        $("updateBtn").hidden = false;
+
+        $("formMode").textContent = "EDIT SERVICE";
+
+        $("serviceForm").scrollIntoView({
+            behavior: "smooth"
+        });
+
+        notify("Service details loaded. You can now edit.");
+
+    } catch (error) {
+
+        notify(error.message, "error");
+    }
+}
+
+// PUT - UPDATE SERVICE
+async function updateService() {
+
+    const id = $("serviceId").value;
+
+    if (!id) {
+        notify("Please select a service first.", "error");
+        return;
+    }
+
+    try {
+
+        const data = getFormData();
+
+        validate(data);
+
+        await api(`${API}/${id}`, "PUT", data);
+
+        notify("Vehicle service updated successfully!");
+
+        resetForm();
+        await getServices();
+
+    } catch (error) {
+
+        notify(error.message, "error");
+    }
+}
+
+// DELETE SERVICE
+async function deleteService(id) {
+
+    if (!confirm("Are you sure you want to delete service #" + id + "?")) {
+        return;
+    }
+
+    try {
+
+        const result = await api(`${API}/${id}`, "DELETE");
+
+        notify(result || "Service deleted successfully!");
+
+        if ($("serviceId").value == id) {
+            resetForm();
         }
 
-        const row = document.createElement("tr");
+        await getServices();
 
-        const values = [
-            service.id,
-            service.customerName,
-            service.phoneNumber,
-            service.vehicleNumber,
-            service.vehicleModel,
-            service.serviceType
-        ];
+    } catch (error) {
 
-        values.forEach(value => {
-            const cell = document.createElement("td");
-            cell.textContent = value ?? "-";
-            row.appendChild(cell);
-        });
-
-        const chargeCell = document.createElement("td");
-        chargeCell.textContent =
-            service.serviceCharge == null
-                ? "-"
-                : Number(service.serviceCharge).toLocaleString("en-IN");
-
-        row.appendChild(chargeCell);
-
-        const dateCell = document.createElement("td");
-        dateCell.textContent = service.serviceDate ?? "-";
-        row.appendChild(dateCell);
-
-        const statusCell = document.createElement("td");
-
-        const badge = document.createElement("span");
-        badge.className = "status " + statusClass;
-        badge.textContent = status || "-";
-
-        statusCell.appendChild(badge);
-        row.appendChild(statusCell);
-
-        table.appendChild(row);
-    });
-
-    document.getElementById("recordCount").textContent =
-        `Showing ${services.length} records`;
-}
-
-// Update dashboard statistics
-function updateStatistics(services) {
-
-    document.getElementById("totalCount").textContent =
-        services.length;
-
-    document.getElementById("pendingCount").textContent =
-        services.filter(s =>
-            (s.serviceStatus || "").toUpperCase() === "PENDING"
-        ).length;
-
-    document.getElementById("progressCount").textContent =
-        services.filter(s =>
-            (s.serviceStatus || "").toUpperCase() === "IN_PROGRESS"
-        ).length;
-
-    document.getElementById("completedCount").textContent =
-        services.filter(s =>
-            (s.serviceStatus || "").toUpperCase() === "COMPLETED"
-        ).length;
-}
-
-// Search by customer name or vehicle number
-document.getElementById("searchInput").addEventListener(
-    "input",
-    function () {
-
-        const searchValue = this.value.toLowerCase().trim();
-
-        const filteredServices = allServices.filter(service => {
-
-            const customer = (service.customerName || "").toLowerCase();
-            const vehicle = (service.vehicleNumber || "").toLowerCase();
-
-            return customer.includes(searchValue) ||
-                   vehicle.includes(searchValue);
-        });
-
-        displayServices(filteredServices);
+        notify(error.message, "error");
     }
-);
+}
 
-// Automatically load data when page opens
-document.addEventListener("DOMContentLoaded", loadServices);
+// SEARCH - CUSTOMER, VEHICLE AND STATUS
+async function searchServices() {
+
+    const customer = $("searchCustomer").value.trim();
+    const vehicle = $("searchVehicle").value.trim();
+    const status = $("searchStatus").value;
+
+    const urls = [];
+
+    if (customer) {
+        urls.push(
+            `${API}/customer/${encodeURIComponent(customer)}`
+        );
+    }
+
+    if (vehicle) {
+        urls.push(
+            `${API}/vehicle/${encodeURIComponent(vehicle)}`
+        );
+    }
+
+    if (status) {
+        urls.push(
+            `${API}/status/${encodeURIComponent(status)}`
+        );
+    }
+
+    try {
+
+        if (urls.length === 0) {
+            await getServices();
+            return;
+        }
+
+        const results = await Promise.all(
+            urls.map(url => api(url))
+        );
+
+        const filtered = results[0].filter(service =>
+            results.every(list =>
+                list.some(item => item.id === service.id)
+            )
+        );
+
+        displayServices(filtered);
+
+        notify(filtered.length + " matching services found.");
+
+    } catch (error) {
+
+        notify(error.message, "error");
+    }
+}
+
+// PENDING SERVICES
+async function showPending(event) {
+
+    if (event) event.preventDefault();
+
+    try {
+
+        const result = await api(`${API}/pending`);
+
+        displayServices(result);
+
+        notify("Showing all pending services.");
+
+        $("records").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    } catch (error) {
+
+        notify(error.message, "error");
+    }
+}
+
+// CLEAR FILTERS
+function clearFilters() {
+
+    $("searchCustomer").value = "";
+    $("searchVehicle").value = "";
+    $("searchStatus").value = "";
+
+    getServices();
+}
+
+// RESET FORM
+function resetForm() {
+
+    $("serviceFormElement").reset();
+
+    $("serviceId").value = "";
+
+    $("saveBtn").hidden = false;
+    $("updateBtn").hidden = true;
+
+    $("formMode").textContent = "NEW SERVICE";
+}
+
+// INITIAL LOAD
+getServices();

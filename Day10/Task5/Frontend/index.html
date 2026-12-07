@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PageNest | Library Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">P</div>
+
+            <div>
+                <h2>PageNest<span>.</span></h2>
+                <small>LIBRARY MANAGEMENT</small>
+            </div>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav>
+            <a href="#dashboard" class="active">▦ &nbsp; Dashboard</a>
+            <a href="#bookForm">＋ &nbsp; Add New Book</a>
+            <a href="#collection">▤ &nbsp; Book Collection</a>
+        </nav>
+
+        <div class="sidebar-card">
+            <div class="side-icon">✧</div>
+            <h3>Knowledge Hub</h3>
+            <p>Organize your books and manage your library collection easily.</p>
+        </div>
+
+        <div class="profile">
+            <div class="avatar">L</div>
+            <div>
+                <strong>Library Admin</strong>
+                <small>Administrator</small>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Library Dashboard</h1>
+                <p>Welcome back! Here's your library overview.</p>
+            </div>
+
+            <div class="top-right">
+                <span class="online-dot"></span>
+                <span>System Online</span>
+                <div class="top-avatar">L</div>
+            </div>
+
+        </header>
+
+        <!-- HERO SECTION -->
+
+        <section class="hero" id="dashboard">
+
+            <div class="hero-content">
+
+                <span class="hero-label">PAGENEST DIGITAL LIBRARY</span>
+
+                <h2>Every book has a<br>story to discover.</h2>
+
+                <p>Manage your collection, track available copies and organize your books.</p>
+
+                <a href="#bookForm" class="hero-button">
+                    ＋ Add New Book
+                </a>
+
+            </div>
+
+            <div class="hero-art">
+                <div class="book book-one"></div>
+                <div class="book book-two"></div>
+                <div class="book book-three"></div>
+                <div class="book book-four"></div>
+                <div class="art-circle">✦</div>
+            </div>
+
+        </section>
+
+        <!-- STATISTICS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-heading">
+                    <span>Total Books</span>
+                    <b class="purple-icon">▤</b>
+                </div>
+
+                <h2 id="totalBooks">0</h2>
+                <small>Registered book records</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-heading">
+                    <span>Available Books</span>
+                    <b class="green-icon">✓</b>
+                </div>
+
+                <h2 id="availableBooks">0</h2>
+                <small>Books in stock</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-heading">
+                    <span>Unavailable Books</span>
+                    <b class="orange-icon">!</b>
+                </div>
+
+                <h2 id="unavailableBooks">0</h2>
+                <small>Currently out of stock</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-heading">
+                    <span>Total Copies</span>
+                    <b class="blue-icon">▥</b>
+                </div>
+
+                <h2 id="totalCopies">0</h2>
+                <small>Total library inventory</small>
+            </div>
+
+        </section>
+
+        <!-- FORM AND INFORMATION -->
+
+        <section class="content-grid">
+
+            <div class="panel form-panel" id="bookForm">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <span class="eyebrow">BOOK MANAGEMENT</span>
+                        <h2 id="formTitle">Add New Book</h2>
+                        <p>Enter the details to register a book.</p>
+                    </div>
+
+                    <div class="heading-icon">＋</div>
+
+                </div>
+
+                <form id="bookFormElement">
+
+                    <input type="hidden" id="bookId">
+
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label>Book Title *</label>
+
+                            <input type="text"
+                                   id="bookTitle"
+                                   placeholder="Enter book title"
+                                   required>
+                        </div>
+
+                        <div class="field">
+                            <label>Author Name *</label>
+
+                            <input type="text"
+                                   id="authorName"
+                                   placeholder="Enter author name"
+                                   required>
+                        </div>
+
+                        <div class="field">
+                            <label>Category *</label>
+
+                            <select id="category" required>
+                                <option value="">Select category</option>
+                                <option value="Fiction">Fiction</option>
+                                <option value="Science">Science</option>
+                                <option value="Technology">Technology</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="History">History</option>
+                                <option value="Biography">Biography</option>
+                                <option value="Education">Education</option>
+                                <option value="Programming">Programming</option>
+                                <option value="General">General</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>Publisher</label>
+
+                            <input type="text"
+                                   id="publisher"
+                                   placeholder="Enter publisher name">
+                        </div>
+
+                        <div class="field">
+                            <label>Book Price (₹) *</label>
+
+                            <input type="number"
+                                   id="price"
+                                   min="0"
+                                   step="0.01"
+                                   placeholder="Enter price"
+                                   required>
+                        </div>
+
+                        <div class="field">
+                            <label>Total Copies *</label>
+
+                            <input type="number"
+                                   id="totalCopies"
+                                   min="0"
+                                   step="1"
+                                   placeholder="Total copies"
+                                   required>
+                        </div>
+
+                        <div class="field full">
+                            <label>Available Copies *</label>
+
+                            <input type="number"
+                                   id="availableCopies"
+                                   min="0"
+                                   step="1"
+                                   placeholder="Available copies"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-buttons">
+
+                        <button type="button"
+                                class="clear-button"
+                                id="resetBtn">
+                            Clear Form
+                        </button>
+
+                        <button type="submit"
+                                class="primary-button"
+                                id="saveBtn">
+                            ＋ Add Book
+                        </button>
+
+                        <button type="button"
+                                class="primary-button hidden"
+                                id="updateBtn">
+                            ✓ Update Book
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- RIGHT INFORMATION PANEL -->
+
+            <div class="panel info-panel">
+
+                <span class="eyebrow">LIBRARY INSIGHTS</span>
+
+                <h2>Explore Your Library</h2>
+
+                <p class="info-description">
+                    Keep your digital library organized and updated.
+                </p>
+
+                <div class="insight">
+                    <div class="insight-icon purple-bg">▤</div>
+
+                    <div>
+                        <strong>Book Collection</strong>
+                        <p>Maintain all your book information in one place.</p>
+                    </div>
+                </div>
+
+                <div class="insight">
+                    <div class="insight-icon green-bg">✓</div>
+
+                    <div>
+                        <strong>Availability Tracking</strong>
+                        <p>Identify books that are currently available.</p>
+                    </div>
+                </div>
+
+                <div class="insight">
+                    <div class="insight-icon orange-bg">⌕</div>
+
+                    <div>
+                        <strong>Smart Search</strong>
+                        <p>Find books based on author and category.</p>
+                    </div>
+                </div>
+
+                <div class="info-note">
+                    <strong>Reading starts here ✦</strong>
+                    <p>Keep your collection accurate by updating book copies whenever inventory changes.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BOOK TABLE -->
+
+        <section class="panel records-panel" id="collection">
+
+            <div class="panel-heading records-heading">
+
+                <div>
+                    <span class="eyebrow">LIBRARY DATABASE</span>
+                    <h2>Book Collection</h2>
+                    <p>View, search, edit and delete your books.</p>
+                </div>
+
+                <button class="refresh-button" id="refreshBtn">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+            <!-- SEARCH FILTERS -->
+
+            <div class="search-area">
+
+                <select id="searchMode">
+                    <option value="">Select Search Type</option>
+                    <option value="id">Book ID</option>
+                    <option value="author">Author Name</option>
+                    <option value="category">Category</option>
+                    <option value="available">Available Books</option>
+                    <option value="unavailable">Unavailable Books</option>
+                </select>
+
+                <input type="text"
+                       id="searchValue"
+                       placeholder="Enter search value">
+
+                <button class="search-button" id="searchBtn">
+                    Search
+                </button>
+
+                <button class="clear-button" id="clearSearchBtn">
+                    Clear
+                </button>
+
+            </div>
+
+            <div id="message"></div>
+
+            <!-- TABLE -->
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>BOOK TITLE</th>
+                            <th>AUTHOR</th>
+                            <th>CATEGORY</th>
+                            <th>PUBLISHER</th>
+                            <th>PRICE</th>
+                            <th>COPIES</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="bookData">
+
+                        <tr>
+                            <td colspan="9" class="empty">
+                                Loading books...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="table-footer">
+                <span id="recordCount">0 books</span>
+                <span>PageNest Library Management System</span>
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 PageNest Library Management System. All rights reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

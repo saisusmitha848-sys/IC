@@ -1,8 +1,10 @@
+
 package com.example.demo.Service;
 
 import com.example.demo.DAO.BookingDAO;
 import com.example.demo.Model.Booking;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
 
 @Service
@@ -14,34 +16,44 @@ public class BookingService {
         this.dao = dao;
     }
 
+    // POST - Add Booking
     public Booking addBooking(Booking b) {
 
         validate(b);
-        checkRoom(b);
 
         if (b.getBookingStatus() == null ||
                 b.getBookingStatus().isBlank()) {
             b.setBookingStatus("CONFIRMED");
         }
 
+        checkRoom(b);
+
         return dao.save(b);
     }
 
+    // GET - All Bookings
     public List<Booking> getAll() {
         return dao.getAll();
     }
 
+    // GET - Booking By ID
     public Booking getById(int id) {
         return dao.getById(id)
-                .orElseThrow(() -> new RuntimeException("Booking not found"));
+                .orElseThrow(() ->
+                        new RuntimeException("Booking not found: " + id));
     }
 
+    // PUT - Update Booking
     public Booking update(int id, Booking b) {
 
         Booking old = getById(id);
 
-        b.setCustomerName(b.getCustomerName());
-        checkRoom(b);
+        validate(b);
+
+        if (b.getBookingStatus() == null ||
+                b.getBookingStatus().isBlank()) {
+            b.setBookingStatus("CONFIRMED");
+        }
 
         old.setCustomerName(b.getCustomerName());
         old.setPhoneNumber(b.getPhoneNumber());
@@ -52,37 +64,70 @@ public class BookingService {
         old.setNumberOfGuests(b.getNumberOfGuests());
         old.setBookingStatus(b.getBookingStatus());
 
-        validate(old);
         checkRoom(old);
 
         return dao.save(old);
     }
 
+    // DELETE - Delete Booking
     public String delete(int id) {
+
         getById(id);
         dao.delete(id);
+
         return "Booking deleted successfully";
     }
 
+    // Cancel Booking
     public Booking cancel(int id) {
+
         Booking b = getById(id);
         b.setBookingStatus("CANCELLED");
+
         return dao.save(b);
     }
 
+    // Search Customer
     public List<Booking> searchCustomer(String name) {
         return dao.searchCustomer(name);
     }
 
+    // Search Status
     public List<Booking> searchStatus(String status) {
         return dao.searchStatus(status);
     }
 
+    // Search Room
     public List<Booking> searchRoom(String room) {
         return dao.searchRoom(room);
     }
 
+    // Validation
     private void validate(Booking b) {
+
+        if (b == null) {
+            throw new RuntimeException("Booking data is required");
+        }
+
+        if (b.getCustomerName() == null ||
+                b.getCustomerName().isBlank()) {
+            throw new RuntimeException("Customer name is required");
+        }
+
+        if (b.getPhoneNumber() == null ||
+                !b.getPhoneNumber().matches("[0-9]{10}")) {
+            throw new RuntimeException("Enter a valid 10-digit phone number");
+        }
+
+        if (b.getRoomNumber() == null ||
+                b.getRoomNumber().isBlank()) {
+            throw new RuntimeException("Room number is required");
+        }
+
+        if (b.getRoomType() == null ||
+                b.getRoomType().isBlank()) {
+            throw new RuntimeException("Room type is required");
+        }
 
         if (b.getCheckInDate() == null ||
                 b.getCheckOutDate() == null ||
@@ -96,6 +141,7 @@ public class BookingService {
         }
     }
 
+    // Room Availability Check
     private void checkRoom(Booking b) {
 
         if ("CANCELLED".equalsIgnoreCase(b.getBookingStatus())) {
@@ -110,12 +156,15 @@ public class BookingService {
                 continue;
             }
 
-            if (old.getRoomNumber().equals(b.getRoomNumber()) &&
+            if (old.getRoomNumber() != null &&
+                    old.getRoomNumber().equalsIgnoreCase(b.getRoomNumber()) &&
                     !"CANCELLED".equalsIgnoreCase(old.getBookingStatus()) &&
                     b.getCheckInDate().isBefore(old.getCheckOutDate()) &&
                     b.getCheckOutDate().isAfter(old.getCheckInDate())) {
 
-                throw new RuntimeException("Room already booked for these dates");
+                throw new RuntimeException(
+                        "Room " + b.getRoomNumber() +
+                        " is already booked for these dates");
             }
         }
     }

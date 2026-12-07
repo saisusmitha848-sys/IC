@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnrollPro | Course Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <div>
+                <h2>EnrollPro</h2>
+                <small>Management Suite</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">▦ &nbsp; Dashboard</a>
+            <a href="#enrollmentForm" class="nav-link">＋ &nbsp; New Enrollment</a>
+            <a href="#records" class="nav-link">▤ &nbsp; All Enrollments</a>
+            <a href="#records" class="nav-link" id="pendingLink">◷ &nbsp; Pending Fees</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon">✦</div>
+                <h3>Manage Smarter</h3>
+                <p>Track students, courses and payments in one place.</p>
+            </div>
+            <div class="profile">
+                <div class="avatar">AD</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Manager</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">Workspace / Dashboard</span>
+                <h1>Course Enrollment Dashboard</h1>
+            </div>
+            <div class="top-actions">
+                <span class="live-status"><span></span> System Online</span>
+                <button class="primary-btn" onclick="newEnrollment()">＋ Add Enrollment</button>
+            </div>
+        </header>
+
+        <section id="dashboard" class="welcome">
+            <div>
+                <span class="welcome-tag">ENROLLMENT OVERVIEW</span>
+                <h2>Welcome back, Admin! 👋</h2>
+                <p>Manage your students, monitor course registrations and track fee payments.</p>
+            </div>
+            <div class="welcome-art">🎓</div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card purple">
+                <div class="stat-top"><span>Total Enrollments</span><span class="stat-icon">▤</span></div>
+                <h2 id="totalCount">0</h2>
+                <p>All registered students</p>
+            </div>
+            <div class="stat-card blue">
+                <div class="stat-top"><span>Active Students</span><span class="stat-icon">♙</span></div>
+                <h2 id="activeCount">0</h2>
+                <p>Currently active</p>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-top"><span>Completed</span><span class="stat-icon">✓</span></div>
+                <h2 id="completedCount">0</h2>
+                <p>Courses completed</p>
+            </div>
+            <div class="stat-card orange">
+                <div class="stat-top"><span>Pending Fees</span><span class="stat-icon">₹</span></div>
+                <h2 id="pendingAmount">₹0</h2>
+                <p id="pendingCount">0 unpaid enrollments</p>
+            </div>
+        </section>
+
+        <section class="content-grid">
+
+            <div class="panel form-panel" id="enrollmentForm">
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-label">STUDENT MANAGEMENT</span>
+                        <h2 id="formTitle">Create Enrollment</h2>
+                        <p>Enter student and course information below.</p>
+                    </div>
+                    <span class="heading-icon">✎</span>
+                </div>
+
+                <div id="message" class="message"></div>
+
+                <form id="enrollmentFormElement">
+
+                    <input type="hidden" id="enrollmentId">
+
+                    <div class="form-section-title">01 &nbsp; Student Information</div>
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label>Student Name *</label>
+                            <input type="text" id="studentName" placeholder="Enter full name" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Email Address *</label>
+                            <input type="email" id="email" placeholder="student@gmail.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">02 &nbsp; Course Information</div>
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label>Course Name *</label>
+                            <select id="courseName" required>
+                                <option value="">Select Course</option>
+                                <option>Java</option>
+                                <option>Python</option>
+                                <option>AI & Machine Learning</option>
+                                <option>Web Development</option>
+                                <option>Full Stack Development</option>
+                                <option>Embedded Systems</option>
+                                <option>Data Science</option>
+                                <option>Cloud Computing</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>Trainer Name</label>
+                            <input type="text" id="trainerName" placeholder="Enter trainer name">
+                        </div>
+
+                        <div class="field">
+                            <label>Enrollment Date</label>
+                            <input type="date" id="enrollmentDate">
+                        </div>
+
+                        <div class="field">
+                            <label>Enrollment Status</label>
+                            <select id="enrollmentStatus">
+                                <option value="ACTIVE">ACTIVE</option>
+                                <option value="COMPLETED">COMPLETED</option>
+                                <option value="CANCELLED">CANCELLED</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">03 &nbsp; Payment Details</div>
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label>Course Fee (₹) *</label>
+                            <input type="number" id="courseFee" placeholder="Enter total fee" min="0" step="0.01" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Amount Paid (₹)</label>
+                            <input type="number" id="amountPaid" placeholder="Enter paid amount" min="0" step="0.01" value="0">
+                        </div>
+                    </div>
+
+                    <div class="payment-preview">
+                        <span>Remaining Fee</span>
+                        <strong id="remainingFee">₹0.00</strong>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="button" class="reset-btn" onclick="resetForm()">Clear Form</button>
+                        <button type="submit" class="submit-btn" id="saveBtn">＋ Save Enrollment</button>
+                        <button type="button" class="update-btn hidden" id="updateBtn">Update Enrollment</button>
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="panel quick-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-label">QUICK ACTIONS</span>
+                        <h2>Explore Records</h2>
+                        <p>Find the information you need.</p>
+                    </div>
+                </div>
+
+                <div class="quick-item" onclick="loadAll()">
+                    <div class="quick-icon purple-bg">▤</div>
+                    <div><strong>All Enrollments</strong><small>View every student record</small></div>
+                    <span>→</span>
+                </div>
+
+                <div class="quick-item" onclick="loadPending()">
+                    <div class="quick-icon orange-bg">₹</div>
+                    <div><strong>Pending Payments</strong><small>Students with unpaid fees</small></div>
+                    <span>→</span>
+                </div>
+
+                <div class="quick-item" onclick="filterStatus('ACTIVE')">
+                    <div class="quick-icon blue-bg">♙</div>
+                    <div><strong>Active Students</strong><small>Currently enrolled students</small></div>
+                    <span>→</span>
+                </div>
+
+                <div class="quick-item" onclick="filterStatus('COMPLETED')">
+                    <div class="quick-icon green-bg">✓</div>
+                    <div><strong>Completed Courses</strong><small>Finished enrollments</small></div>
+                    <span>→</span>
+                </div>
+
+                <div class="info-card">
+                    <span>💡 MANAGEMENT TIP</span>
+                    <p>Keep student payment details updated to track pending course fees accurately.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel records-panel" id="records">
+            <div class="records-heading">
+                <div>
+                    <span class="section-label">DATABASE RECORDS</span>
+                    <h2>Enrollment Records</h2>
+                    <p>Search, edit and manage registered students.</p>
+                </div>
+                <button class="outline-btn" onclick="loadAll()">↻ Refresh Records</button>
+            </div>
+
+            <div class="filters">
+                <input type="number" id="searchId" placeholder="Search by ID">
+                <input type="text" id="searchCourse" placeholder="Search course name">
+                <input type="email" id="searchEmail" placeholder="Search student email">
+                <select id="searchStatus">
+                    <option value="">All Status</option>
+                    <option value="ACTIVE">Active</option>
+                    <option value="COMPLETED">Completed</option>
+                    <option value="CANCELLED">Cancelled</option>
+                </select>
+                <button class="search-btn" onclick="searchRecords()">Search</button>
+                <button class="clear-btn" onclick="clearSearch()">Clear</button>
+            </div>
+
+            <div class="table-info">
+                <span id="recordCount">Showing 0 records</span>
+                <span class="table-live"><span></span> Live Database</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>STUDENT</th>
+                            <th>COURSE</th>
+                            <th>TRAINER</th>
+                            <th>COURSE FEE</th>
+                            <th>PAID</th>
+                            <th>PENDING</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="enrollmentData">
+                        <tr><td colspan="9" class="empty">Loading records...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>© 2026 EnrollPro Management System. All rights reserved.</footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

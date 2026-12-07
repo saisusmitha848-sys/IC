@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finova - Bank Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">F</div>
+            <div>
+                <h2>Finova<span>.</span></h2>
+                <small>BANK MANAGEMENT</small>
+            </div>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav>
+            <a href="#dashboard" class="active">▦ &nbsp; Dashboard</a>
+            <a href="#accountForm">＋ &nbsp; Create Account</a>
+            <a href="#accounts">▤ &nbsp; All Accounts</a>
+        </nav>
+
+        <div class="sidebar-card">
+            <div class="side-symbol">◇</div>
+            <h3>Smart Banking</h3>
+            <p>Manage accounts and transactions from one dashboard.</p>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="admin-avatar">A</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>Bank Admin</small>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Bank Dashboard</h1>
+                <p>Welcome back! Here's your banking overview.</p>
+            </div>
+
+            <div class="top-actions">
+                <span class="live-dot"></span>
+                <span>System Online</span>
+                <div class="top-avatar">A</div>
+            </div>
+        </header>
+
+        <section class="hero" id="dashboard">
+            <div class="hero-content">
+                <span class="hero-tag">FINOVA BANKING PORTAL</span>
+                <h2>Banking made<br>simple and smarter.</h2>
+                <p>Manage accounts, monitor balances and handle transactions effortlessly.</p>
+                <a href="#accountForm" class="hero-btn">＋ Create New Account</a>
+            </div>
+            <div class="hero-art">
+                <div class="hero-circle">₹</div>
+                <div class="hero-small-circle">✦</div>
+            </div>
+            <div class="hero-decoration"></div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Accounts</span>
+                    <div class="stat-icon purple">▤</div>
+                </div>
+                <h2 id="totalAccounts">0</h2>
+                <small>Registered bank accounts</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Active Accounts</span>
+                    <div class="stat-icon green">✓</div>
+                </div>
+                <h2 id="activeAccounts">0</h2>
+                <small>Currently active</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Inactive Accounts</span>
+                    <div class="stat-icon orange">Ⅱ</div>
+                </div>
+                <h2 id="inactiveAccounts">0</h2>
+                <small>Currently inactive</small>
+            </div>
+
+            <div class="stat-card balance-card">
+                <div class="stat-top">
+                    <span>Total Balance</span>
+                    <div class="stat-icon blue">₹</div>
+                </div>
+                <h2 id="totalBalance">₹0.00</h2>
+                <small>Combined account balance</small>
+            </div>
+        </section>
+
+        <section class="workspace">
+
+            <div class="panel form-panel" id="accountForm">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">ACCOUNT MANAGEMENT</span>
+                        <h2 id="formTitle">Create Bank Account</h2>
+                        <p>Enter the account holder's information below.</p>
+                    </div>
+                    <div class="heading-icon">＋</div>
+                </div>
+
+                <form id="bankForm">
+                    <input type="hidden" id="accountId">
+
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label>Account Holder Name *</label>
+                            <input id="accountHolderName" type="text"
+                                placeholder="Enter full name" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Account Number *</label>
+                            <input id="accountNumber" type="text"
+                                placeholder="Enter unique account number" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Account Type</label>
+                            <select id="accountType">
+                                <option value="">Select account type</option>
+                                <option value="SAVINGS">Savings</option>
+                                <option value="CURRENT">Current</option>
+                                <option value="SALARY">Salary</option>
+                                <option value="FIXED DEPOSIT">Fixed Deposit</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>Branch Name</label>
+                            <input id="branchName" type="text"
+                                placeholder="Enter branch name">
+                        </div>
+
+                        <div class="field">
+                            <label>Initial Balance (₹) *</label>
+                            <input id="balance" type="number" min="0" step="0.01"
+                                placeholder="Enter initial balance" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Phone Number</label>
+                            <input id="phoneNumber" type="tel"
+                                placeholder="10-digit mobile number">
+                        </div>
+
+                        <div class="field full">
+                            <label>Account Status</label>
+                            <select id="accountStatus">
+                                <option value="ACTIVE">ACTIVE</option>
+                                <option value="INACTIVE">INACTIVE</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="button" class="btn-light" id="resetBtn">Clear</button>
+                        <button type="submit" class="btn-primary" id="saveBtn">
+                            ＋ Create Account
+                        </button>
+                        <button type="button" class="btn-primary hidden" id="updateBtn">
+                            ✓ Update Account
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="panel transaction-panel">
+                <span class="eyebrow">QUICK TRANSACTIONS</span>
+                <h2>Money Transfer</h2>
+                <p class="transaction-desc">
+                    Deposit or withdraw money from an existing active account.
+                </p>
+
+                <div class="transaction-box deposit-box">
+                    <div class="transaction-icon">↓</div>
+                    <div>
+                        <h3>Deposit Money</h3>
+                        <p>Add funds to your bank account.</p>
+                    </div>
+                </div>
+
+                <div class="transaction-box withdraw-box">
+                    <div class="transaction-icon">↑</div>
+                    <div>
+                        <h3>Withdraw Money</h3>
+                        <p>Withdraw funds from your account.</p>
+                    </div>
+                </div>
+
+                <div class="transaction-info">
+                    <strong>Transaction Security</strong>
+                    <p>Only active accounts can perform transactions. Withdrawals cannot exceed the available balance.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel accounts-panel" id="accounts">
+
+            <div class="section-heading records-heading">
+                <div>
+                    <span class="eyebrow">ACCOUNT DIRECTORY</span>
+                    <h2>All Bank Accounts</h2>
+                    <p>View, search, edit and manage account records.</p>
+                </div>
+
+                <button class="btn-refresh" id="refreshBtn">↻ Refresh</button>
+            </div>
+
+            <div class="search-area">
+                <input type="number" id="searchId" placeholder="Search by ID">
+                <input type="text" id="searchNumber" placeholder="Search account number">
+
+                <select id="searchType">
+                    <option value="">All Account Types</option>
+                    <option value="SAVINGS">Savings</option>
+                    <option value="CURRENT">Current</option>
+                    <option value="SALARY">Salary</option>
+                    <option value="FIXED DEPOSIT">Fixed Deposit</option>
+                </select>
+
+                <button class="btn-search" id="searchBtn">Search</button>
+                <button class="btn-clear" id="clearSearchBtn">Clear</button>
+            </div>
+
+            <div id="message"></div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>ACCOUNT HOLDER</th>
+                            <th>ACCOUNT NUMBER</th>
+                            <th>TYPE</th>
+                            <th>BRANCH</th>
+                            <th>BALANCE</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="accountData">
+                        <tr>
+                            <td colspan="8" class="empty">Loading accounts...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <span id="recordCount">0 accounts</span>
+                <span>Finova Secure Banking</span>
+            </div>
+
+        </section>
+
+        <footer>© 2026 Finova Bank Management System | All Rights Reserved</footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

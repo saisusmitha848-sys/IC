@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crave - Food Order Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🍽</div>
+            <div>
+                <h2>Crave<span>.</span></h2>
+                <small>RESTAURANT PANEL</small>
+            </div>
+        </div>
+
+        <p class="side-label">WORKSPACE</p>
+        <a class="nav-item active" href="#dashboard">▦ <span>Dashboard</span></a>
+        <a class="nav-item" href="#orders">▤ <span>All Orders</span></a>
+        <a class="nav-item" href="#orderForm">＋ <span>New Order</span></a>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon">✦</div>
+                <h3>Fresh orders,<br>happy customers.</h3>
+                <p>Manage every order from one place.</p>
+            </div>
+            <div class="admin">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Admin Panel</strong>
+                    <small>Food Management</small>
+                </div>
+                <span class="online-dot"></span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / <b>Dashboard</b></p>
+                <h1>Food Order Dashboard</h1>
+            </div>
+            <div class="top-right">
+                <span class="live-status"><i></i> SYSTEM LIVE</span>
+                <div class="date-display" id="todayDate"></div>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <p class="welcome-tag">RESTAURANT OVERVIEW</p>
+                <h2>Good food. Great service. <span>Every order counts.</span></h2>
+                <p>Track orders, manage customers and keep your kitchen moving.</p>
+            </div>
+            <div class="welcome-art">🍔</div>
+            <div class="welcome-art second">🍕</div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Orders</span>
+                    <div class="stat-icon orange">▤</div>
+                </div>
+                <h2 id="totalOrders">0</h2>
+                <small>All recorded orders</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Pending</span>
+                    <div class="stat-icon yellow">◷</div>
+                </div>
+                <h2 id="pendingOrders">0</h2>
+                <small>Waiting for preparation</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Preparing</span>
+                    <div class="stat-icon blue">♨</div>
+                </div>
+                <h2 id="preparingOrders">0</h2>
+                <small>Currently in kitchen</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Delivered</span>
+                    <div class="stat-icon green">✓</div>
+                </div>
+                <h2 id="deliveredOrders">0</h2>
+                <small>Successfully completed</small>
+            </div>
+        </section>
+
+        <section class="content-grid">
+
+            <div class="panel form-panel" id="orderForm">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">ORDER MANAGEMENT</p>
+                        <h2 id="formTitle">Create New Order</h2>
+                    </div>
+                    <span class="form-symbol">✦</span>
+                </div>
+
+                <form id="foodOrderForm">
+                    <input type="hidden" id="orderId">
+
+                    <div class="field">
+                        <label>Customer Name *</label>
+                        <input type="text" id="customerName" placeholder="Enter customer name" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Phone Number *</label>
+                        <input type="tel" id="phoneNumber" placeholder="Enter phone number"
+                               maxlength="15" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Food Name *</label>
+                        <input type="text" id="foodName" placeholder="e.g. Chicken Burger" required>
+                    </div>
+
+                    <div class="two-fields">
+                        <div class="field">
+                            <label>Quantity *</label>
+                            <input type="number" id="quantity" min="1" placeholder="1" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Price (₹) *</label>
+                            <input type="number" id="price" min="0.01" step="0.01"
+                                   placeholder="0.00" required>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>Order Date</label>
+                        <input type="date" id="orderDate">
+                    </div>
+
+                    <div class="field">
+                        <label>Order Status</label>
+                        <select id="orderStatus">
+                            <option value="PENDING">Pending</option>
+                            <option value="PREPARING">Preparing</option>
+                            <option value="DELIVERED">Delivered</option>
+                            <option value="CANCELLED">Cancelled</option>
+                        </select>
+                    </div>
+
+                    <div class="total-preview">
+                        <div>
+                            <small>ESTIMATED TOTAL</small>
+                            <p>Order amount</p>
+                        </div>
+                        <strong id="totalPreview">₹0.00</strong>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="primary-btn" id="submitBtn">
+                            ＋ Place Order
+                        </button>
+                        <button type="button" class="reset-btn" onclick="resetForm()">
+                            Clear
+                        </button>
+                    </div>
+                </form>
+                <p id="formMessage" class="message"></p>
+            </div>
+
+            <div class="right-column">
+                <div class="panel quick-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">QUICK ACTION</p>
+                            <h2>Find an Order</h2>
+                        </div>
+                        <span class="search-symbol">⌕</span>
+                    </div>
+
+                    <div class="field">
+                        <label>Search Category</label>
+                        <select id="searchType">
+                            <option value="customer">Customer Name</option>
+                            <option value="status">Order Status</option>
+                            <option value="date">Order Date</option>
+                            <option value="id">Order ID</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Enter Search Value</label>
+                        <input type="text" id="searchValue" placeholder="Type customer name...">
+                    </div>
+
+                    <button class="search-btn" onclick="searchOrders()">Search Orders →</button>
+                    <button class="all-btn" onclick="loadOrders()">↻ Show All Orders</button>
+                    <p id="searchMessage" class="message"></p>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">💡</div>
+                    <div>
+                        <h3>Kitchen Tip</h3>
+                        <p>Keep order statuses updated so customers always know what's happening with their food.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel orders-panel" id="orders">
+            <div class="orders-heading">
+                <div>
+                    <p class="eyebrow">ORDER DATABASE</p>
+                    <h2>Recent Food Orders</h2>
+                    <p class="subtext">View and manage all customer orders here.</p>
+                </div>
+                <button class="refresh-btn" onclick="loadOrders()">↻ Refresh</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ORDER ID</th>
+                            <th>CUSTOMER</th>
+                            <th>PHONE</th>
+                            <th>FOOD ITEM</th>
+                            <th>QTY</th>
+                            <th>PRICE</th>
+                            <th>TOTAL</th>
+                            <th>DATE</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTable">
+                        <tr>
+                            <td colspan="10" class="empty-row">Loading orders...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p id="tableMessage" class="message"></p>
+        </section>
+
+        <footer>
+            <span>© 2026 Crave Restaurant Management</span>
+            <span>Made for better food service <b>♥</b></span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

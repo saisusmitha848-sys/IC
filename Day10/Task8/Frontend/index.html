@@ -4,104 +4,274 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vehicle Service Management</title>
+    <title>AutoCare | Vehicle Service Management</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
-    <header>
-        <div class="logo">🚗 VehicleCare</div>
-        <nav>Vehicle Service Center Management</nav>
+<div class="sidebar">
+    <div class="brand">
+        <div class="brand-icon">⚙</div>
+        <div>
+            <h2>AUTO<span>CARE</span></h2>
+            <small>SERVICE MANAGEMENT</small>
+        </div>
+    </div>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <a href="#dashboard" class="nav active">▦ &nbsp; Dashboard</a>
+    <a href="#serviceForm" class="nav">＋ &nbsp; New Service</a>
+    <a href="#records" class="nav">▤ &nbsp; Service Records</a>
+    <a href="#records" class="nav" onclick="showPending(event)">◷ &nbsp; Pending Services</a>
+
+    <div class="sidebar-bottom">
+        <div class="support-icon">✦</div>
+        <h3>AutoCare Pro</h3>
+        <p>Manage your garage operations with ease.</p>
+    </div>
+</div>
+
+<main class="main" id="dashboard">
+
+    <header class="topbar">
+        <div>
+            <p class="breadcrumb">WORKSPACE / OVERVIEW</p>
+            <h1>Vehicle Service Dashboard</h1>
+            <p class="subtitle">Manage your garage, customers and service operations.</p>
+        </div>
+
+        <div class="profile">
+            <div class="profile-icon">A</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>Garage Manager</small>
+            </div>
+        </div>
     </header>
 
-    <main class="container">
+    <div id="message" class="message"></div>
 
-        <section class="welcome">
+    <section class="welcome">
+        <div>
+            <span class="welcome-tag">AUTOMOTIVE MANAGEMENT</span>
+            <h2>Welcome to AutoCare Pro</h2>
+            <p>Your complete vehicle service management workspace.</p>
+            <a href="#serviceForm" class="welcome-btn">+ Create New Service</a>
+        </div>
+        <div class="car-art">🚘</div>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card blue">
+            <div class="stat-top">
+                <span>Total Services</span>
+                <span class="stat-icon">▤</span>
+            </div>
+            <h2 id="total">0</h2>
+            <small>All registered services</small>
+        </div>
+
+        <div class="stat-card orange">
+            <div class="stat-top">
+                <span>Pending</span>
+                <span class="stat-icon">◷</span>
+            </div>
+            <h2 id="pending">0</h2>
+            <small>Awaiting service</small>
+        </div>
+
+        <div class="stat-card purple">
+            <div class="stat-top">
+                <span>In Progress</span>
+                <span class="stat-icon">⚙</span>
+            </div>
+            <h2 id="progress">0</h2>
+            <small>Currently being serviced</small>
+        </div>
+
+        <div class="stat-card green">
+            <div class="stat-top">
+                <span>Completed</span>
+                <span class="stat-icon">✓</span>
+            </div>
+            <h2 id="completed">0</h2>
+            <small>Successfully completed</small>
+        </div>
+
+    </section>
+
+    <section class="panel" id="serviceForm">
+
+        <div class="panel-heading">
             <div>
-                <h1>Vehicle Service Dashboard</h1>
-                <p>Manage and monitor all customer vehicle service records.</p>
-            </div>
-            <button class="refresh-btn" onclick="loadServices()">
-                ↻ Refresh Data
-            </button>
-        </section>
-
-        <section class="stats">
-            <div class="stat-card">
-                <p>Total Services</p>
-                <h2 id="totalCount">0</h2>
+                <span class="eyebrow">SERVICE OPERATIONS</span>
+                <h2>Vehicle Service Details</h2>
+                <p>Enter customer and vehicle information below.</p>
             </div>
 
-            <div class="stat-card">
-                <p>Pending Services</p>
-                <h2 id="pendingCount">0</h2>
-            </div>
+            <span class="mode" id="formMode">NEW SERVICE</span>
+        </div>
 
-            <div class="stat-card">
-                <p>In Progress</p>
-                <h2 id="progressCount">0</h2>
-            </div>
+        <form id="serviceFormElement">
 
-            <div class="stat-card">
-                <p>Completed</p>
-                <h2 id="completedCount">0</h2>
-            </div>
-        </section>
+            <input type="hidden" id="serviceId">
 
-        <section class="table-section">
+            <div class="form-grid">
 
-            <div class="table-heading">
-                <div>
-                    <h2>Vehicle Service Records</h2>
-                    <p>Existing records retrieved from the database</p>
+                <div class="field">
+                    <label>Customer Name *</label>
+                    <input type="text" id="customerName"
+                        placeholder="Enter customer name" required>
                 </div>
 
-                <input
-                    type="text"
-                    id="searchInput"
-                    placeholder="Search customer or vehicle..."
-                >
+                <div class="field">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phoneNumber"
+                        placeholder="10-digit mobile number"
+                        pattern="[0-9]{10}">
+                </div>
+
+                <div class="field">
+                    <label>Vehicle Number *</label>
+                    <input type="text" id="vehicleNumber"
+                        placeholder="Example: AP03AB1234" required>
+                </div>
+
+                <div class="field">
+                    <label>Vehicle Model</label>
+                    <input type="text" id="vehicleModel"
+                        placeholder="Example: Hyundai Creta">
+                </div>
+
+                <div class="field">
+                    <label>Service Type</label>
+                    <select id="serviceType">
+                        <option value="">Select service type</option>
+                        <option value="General Service">General Service</option>
+                        <option value="Oil Change">Oil Change</option>
+                        <option value="Engine Repair">Engine Repair</option>
+                        <option value="Brake Repair">Brake Repair</option>
+                        <option value="Wheel Alignment">Wheel Alignment</option>
+                        <option value="Battery Replacement">Battery Replacement</option>
+                        <option value="Full Service">Full Service</option>
+                        <option value="AC Repair">AC Repair</option>
+                        <option value="Washing">Washing</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Service Charge (₹) *</label>
+                    <input type="number" id="serviceCharge"
+                        placeholder="Enter service amount"
+                        min="0" step="0.01" required>
+                </div>
+
+                <div class="field">
+                    <label>Service Date</label>
+                    <input type="date" id="serviceDate">
+                </div>
+
+                <div class="field">
+                    <label>Service Status *</label>
+                    <select id="serviceStatus" required>
+                        <option value="PENDING">PENDING</option>
+                        <option value="IN_PROGRESS">IN PROGRESS</option>
+                        <option value="COMPLETED">COMPLETED</option>
+                    </select>
+                </div>
+
             </div>
 
-            <div id="message"></div>
+            <div class="form-actions">
+                <button type="submit" class="primary-btn" id="saveBtn">
+                    + Add Service
+                </button>
 
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Customer Name</th>
-                            <th>Phone Number</th>
-                            <th>Vehicle Number</th>
-                            <th>Vehicle Model</th>
-                            <th>Service Type</th>
-                            <th>Charge (₹)</th>
-                            <th>Service Date</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
+                <button type="button" class="update-btn"
+                    id="updateBtn" onclick="updateService()" hidden>
+                    Update Service
+                </button>
 
-                    <tbody id="serviceTable">
-                        <tr>
-                            <td colspan="9">Loading records...</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <button type="button" class="secondary-btn"
+                    onclick="resetForm()">Clear Form</button>
             </div>
 
-            <div class="table-footer">
-                <span id="recordCount">Showing 0 records</span>
-                <span>VehicleCare Management System</span>
+        </form>
+    </section>
+
+    <section class="panel records-panel" id="records">
+
+        <div class="panel-heading">
+            <div>
+                <span class="eyebrow">GARAGE DATABASE</span>
+                <h2>Service Records</h2>
+                <p>Track, search and manage all vehicle services.</p>
             </div>
 
-        </section>
+            <button class="refresh-btn" onclick="getServices()">↻ Refresh</button>
+        </div>
 
-    </main>
+        <div class="filters">
+            <input type="text" id="searchCustomer"
+                placeholder="Search customer...">
+
+            <input type="text" id="searchVehicle"
+                placeholder="Vehicle number...">
+
+            <select id="searchStatus">
+                <option value="">All Status</option>
+                <option value="PENDING">Pending</option>
+                <option value="IN_PROGRESS">In Progress</option>
+                <option value="COMPLETED">Completed</option>
+            </select>
+
+            <button class="search-btn" onclick="searchServices()">Search</button>
+            <button class="clear-btn" onclick="clearFilters()">Clear</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>CUSTOMER</th>
+                        <th>PHONE</th>
+                        <th>VEHICLE</th>
+                        <th>MODEL</th>
+                        <th>SERVICE</th>
+                        <th>CHARGE</th>
+                        <th>DATE</th>
+                        <th>STATUS</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="serviceData">
+                    <tr>
+                        <td colspan="10">Loading service records...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-footer">
+            <span id="recordCount">0 records</span>
+            <span>AutoCare Pro · Service Management</span>
+        </div>
+
+    </section>
 
     <footer>
-        © 2026 VehicleCare | Vehicle Service Center Management System
+        © 2026 AutoCare Pro | Vehicle Service Management System
     </footer>
 
-    <script src="script.js"></script>
+</main>
+
+<script src="script.js"></script>
 </body>
 </html>

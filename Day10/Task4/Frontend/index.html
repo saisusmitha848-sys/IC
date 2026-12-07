@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePlus - Patient Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">✚</div>
+            <div>Care<span>Plus</span>
+                <small>HOSPITAL MANAGEMENT</small>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="active">▦ Dashboard</a>
+            <a href="#patientForm">＋ Add Patient</a>
+            <a href="#records">▤ Patient Records</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="support-icon">♡</div>
+            <h3>Need Assistance?</h3>
+            <p>Manage your hospital records easily.</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Patient Management</h2>
+                <p>Welcome back! Here's your hospital overview.</p>
+            </div>
+            <div class="profile">
+                <div class="notification">♧</div>
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Hospital Admin</small>
+                </div>
+            </div>
+        </header>
+
+        <section id="dashboard" class="welcome">
+            <div>
+                <span class="welcome-tag">HOSPITAL DASHBOARD</span>
+                <h1>Care starts with <br>better management.</h1>
+                <p>Manage patients, doctors and admission records in one place.</p>
+                <a href="#patientForm" class="welcome-btn">＋ Register Patient</a>
+            </div>
+            <div class="welcome-art">✚</div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-icon blue">♙</div>
+                <p>Total Patients</p>
+                <h2 id="totalPatients">0</h2>
+                <small>Registered patients</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">⌛</div>
+                <p>Admitted</p>
+                <h2 id="admittedPatients">0</h2>
+                <small>Currently admitted</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <p>Recovered</p>
+                <h2 id="recoveredPatients">0</h2>
+                <small>Completed treatment</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">♧</div>
+                <p>Other Status</p>
+                <h2 id="otherPatients">0</h2>
+                <small>Other patient records</small>
+            </div>
+        </section>
+
+        <section class="content-grid">
+
+            <div class="panel form-panel" id="patientForm">
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">PATIENT DETAILS</span>
+                        <h2 id="formTitle">Register New Patient</h2>
+                    </div>
+                    <span class="heading-icon">＋</span>
+                </div>
+
+                <form id="patientFormElement">
+                    <input type="hidden" id="patientId">
+
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label>Patient Name *</label>
+                            <input type="text" id="patientName" placeholder="Enter patient name" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Age *</label>
+                            <input type="number" id="age" placeholder="Enter age" min="1" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Gender</label>
+                            <select id="gender">
+                                <option value="">Select gender</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>Phone Number</label>
+                            <input type="tel" id="phoneNumber" placeholder="Enter phone number">
+                        </div>
+
+                        <div class="field">
+                            <label>Disease</label>
+                            <input type="text" id="disease" placeholder="Enter disease">
+                        </div>
+
+                        <div class="field">
+                            <label>Doctor Name</label>
+                            <input type="text" id="doctorName" placeholder="Enter doctor name">
+                        </div>
+
+                        <div class="field">
+                            <label>Admission Date</label>
+                            <input type="date" id="admissionDate">
+                        </div>
+
+                        <div class="field">
+                            <label>Room Number</label>
+                            <input type="text" id="roomNumber" placeholder="Enter room number">
+                        </div>
+
+                        <div class="field full">
+                            <label>Patient Status *</label>
+                            <select id="patientStatus" required>
+                                <option value="">Select status</option>
+                                <option value="ADMITTED">ADMITTED</option>
+                                <option value="RECOVERED">RECOVERED</option>
+                                <option value="DISCHARGED">DISCHARGED</option>
+                                <option value="PENDING">PENDING</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="reset-btn" id="resetBtn">Clear Form</button>
+                        <button type="submit" class="save-btn" id="saveBtn">＋ Add Patient</button>
+                        <button type="button" class="save-btn hidden" id="updateBtn">Update Patient</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="panel quick-panel">
+                <span class="eyebrow">QUICK OVERVIEW</span>
+                <h2>Hospital Insights</h2>
+                <p class="quick-desc">Keep track of your patient records and daily activities.</p>
+
+                <div class="insight">
+                    <div class="insight-icon">♙</div>
+                    <div>
+                        <strong>Patient Records</strong>
+                        <p>View and manage all registered patients.</p>
+                    </div>
+                </div>
+
+                <div class="insight">
+                    <div class="insight-icon">✚</div>
+                    <div>
+                        <strong>Doctor Management</strong>
+                        <p>Find patients under a particular doctor.</p>
+                    </div>
+                </div>
+
+                <div class="insight">
+                    <div class="insight-icon">♡</div>
+                    <div>
+                        <strong>Treatment Tracking</strong>
+                        <p>Monitor patient treatment status.</p>
+                    </div>
+                </div>
+
+                <div class="quick-note">
+                    <strong>CarePlus Reminder</strong>
+                    <p>Keep patient information accurate and updated.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel records-panel" id="records">
+            <div class="records-heading">
+                <div>
+                    <span class="eyebrow">DATABASE</span>
+                    <h2>Patient Records</h2>
+                    <p>Manage all your hospital patient information.</p>
+                </div>
+                <button class="refresh-btn" id="refreshBtn">↻ Refresh</button>
+            </div>
+
+            <div class="filters">
+                <input type="text" id="searchDoctor" placeholder="Search by doctor">
+                <input type="text" id="searchDisease" placeholder="Search by disease">
+
+                <select id="searchStatus">
+                    <option value="">All Status</option>
+                    <option value="ADMITTED">Admitted</option>
+                    <option value="RECOVERED">Recovered</option>
+                    <option value="DISCHARGED">Discharged</option>
+                    <option value="PENDING">Pending</option>
+                </select>
+
+                <input type="number" id="searchAge" placeholder="Age above">
+                <button id="searchBtn" class="search-btn">Search</button>
+                <button id="clearSearchBtn" class="clear-btn">Clear</button>
+            </div>
+
+            <div id="message"></div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>PATIENT</th>
+                            <th>AGE / GENDER</th>
+                            <th>DISEASE</th>
+                            <th>DOCTOR</th>
+                            <th>ROOM</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patientData">
+                        <tr><td colspan="8" class="empty">Loading patient records...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <span id="recordCount">0 patient records</span>
+                <span>CarePlus Patient Database</span>
+            </div>
+        </section>
+
+        <footer>© 2026 CarePlus Hospital Management System. All rights reserved.</footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

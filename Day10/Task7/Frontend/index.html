@@ -1,69 +1,329 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hotel Booking Management</title>
+    <title>GrandStay | Hotel Management</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
-    <div class="container">
+<div class="layout">
 
-        <header>
-            <h1>Hotel Room Booking Management</h1>
-            <p>Manage and view all hotel reservations</p>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">G</div>
+            <div>
+                <h2>GrandStay</h2>
+                <span>HOTEL MANAGEMENT</span>
+            </div>
+        </div>
+
+        <p class="nav-heading">WORKSPACE</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">▦ <span>Dashboard</span></a>
+            <a href="#reservations" class="nav-link">▤ <span>Reservations</span></a>
+            <a href="#bookingForm" class="nav-link">＋ <span>New Booking</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Hotel Manager</small>
+                </div>
+            </div>
+            <p>GrandStay Management System</p>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">Workspace / Dashboard</div>
+                <h1>Hotel Overview</h1>
+                <p>Welcome back! Here's what's happening with your hotel.</p>
+            </div>
+
+            <div class="top-actions">
+                <span class="system-status">
+                    <span class="live-dot"></span> System Online
+                </span>
+                <div class="top-avatar">A</div>
+            </div>
         </header>
 
-        <div class="top-section">
-            <h2>Booking Details</h2>
-            <button onclick="getBookings()">Refresh Data</button>
-        </div>
+        <!-- NOTIFICATION -->
+        <div id="message" class="notification"></div>
 
-        <div class="search-section">
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Search customer, room number or status..."
-                onkeyup="searchBookings()"
-            >
-        </div>
+        <!-- DASHBOARD -->
+        <section id="dashboard">
 
-        <div class="table-container">
+            <div class="stats-grid">
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Customer Name</th>
-                        <th>Phone Number</th>
-                        <th>Room Number</th>
-                        <th>Room Type</th>
-                        <th>Check-in Date</th>
-                        <th>Check-out Date</th>
-                        <th>Guests</th>
-                        <th>Booking Status</th>
-                    </tr>
-                </thead>
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Bookings</span>
+                        <div class="stat-icon blue">▤</div>
+                    </div>
+                    <h2 id="total">0</h2>
+                    <small>All reservations</small>
+                </div>
 
-                <tbody id="bookingTable">
-                    <tr>
-                        <td colspan="9">Loading booking details...</td>
-                    </tr>
-                </tbody>
-            </table>
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Confirmed</span>
+                        <div class="stat-icon green">✓</div>
+                    </div>
+                    <h2 id="confirmed">0</h2>
+                    <small>Confirmed reservations</small>
+                </div>
 
-        </div>
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Cancelled</span>
+                        <div class="stat-icon red">×</div>
+                    </div>
+                    <h2 id="cancelled">0</h2>
+                    <small>Cancelled reservations</small>
+                </div>
 
-        <p id="message"></p>
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Active Bookings</span>
+                        <div class="stat-icon purple">◈</div>
+                    </div>
+                    <h2 id="active">0</h2>
+                    <small>Non-cancelled reservations</small>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BOOKING FORM -->
+        <section class="content-card" id="bookingForm">
+
+            <div class="card-header">
+                <div>
+                    <span class="eyebrow">RESERVATION MANAGEMENT</span>
+                    <h2 id="formTitle">Create New Reservation</h2>
+                    <p>Enter the customer and accommodation details.</p>
+                </div>
+                <span class="mode-label" id="formMode">NEW BOOKING</span>
+            </div>
+
+            <form id="bookingFormElement">
+
+                <input type="hidden" id="bookingId">
+
+                <div class="form-section-title">
+                    <span>01</span> Guest Information
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="customerName">Customer Name *</label>
+                        <input id="customerName" type="text"
+                            placeholder="Enter full name" maxlength="100" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="phoneNumber">Phone Number *</label>
+                        <input id="phoneNumber" type="tel"
+                            placeholder="10-digit mobile number"
+                            maxlength="10" pattern="[0-9]{10}" required>
+                    </div>
+
+                </div>
+
+                <div class="form-section-title">
+                    <span>02</span> Room Information
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="roomNumber">Room Number *</label>
+                        <input id="roomNumber" type="text"
+                            placeholder="Example: 101" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="roomType">Room Category *</label>
+                        <select id="roomType" required>
+                            <option value="">Choose room category</option>
+                            <option value="Single">Single Room</option>
+                            <option value="Double">Double Room</option>
+                            <option value="Deluxe">Deluxe Room</option>
+                            <option value="Suite">Executive Suite</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="numberOfGuests">Number of Guests *</label>
+                        <input id="numberOfGuests" type="number"
+                            min="1" max="20" value="1" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="bookingStatus">Booking Status</label>
+                        <select id="bookingStatus">
+                            <option value="CONFIRMED">Confirmed</option>
+                            <option value="CANCELLED">Cancelled</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-section-title">
+                    <span>03</span> Reservation Dates
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="checkInDate">Check-in Date *</label>
+                        <input id="checkInDate" type="date" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="checkOutDate">Check-out Date *</label>
+                        <input id="checkOutDate" type="date" required>
+                    </div>
+
+                </div>
+
+                <div class="form-footer">
+                    <span class="required-note">* Required fields</span>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-light"
+                            onclick="resetForm()">Reset Form</button>
+
+                        <button type="submit" class="btn-primary"
+                            id="saveBtn">＋ Create Reservation</button>
+
+                        <button type="button" class="btn-update"
+                            id="updateBtn" onclick="updateBooking()" hidden>
+                            Save Changes
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- RESERVATIONS -->
+        <section class="content-card" id="reservations">
+
+            <div class="card-header reservation-heading">
+                <div>
+                    <span class="eyebrow">BOOKING DATABASE</span>
+                    <h2>Reservation Records</h2>
+                    <p>View, search, update and manage all hotel reservations.</p>
+                </div>
+
+                <button class="btn-refresh" onclick="getBookings()">
+                    ↻ Refresh Data
+                </button>
+            </div>
+
+            <!-- SEARCH -->
+            <div class="search-panel">
+
+                <div class="field search-field">
+                    <label for="searchName">Customer</label>
+                    <input id="searchName" type="text"
+                        placeholder="Search customer...">
+                </div>
+
+                <div class="field">
+                    <label for="searchStatus">Status</label>
+                    <select id="searchStatus">
+                        <option value="">All Statuses</option>
+                        <option value="CONFIRMED">Confirmed</option>
+                        <option value="CANCELLED">Cancelled</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="searchRoom">Room Number</label>
+                    <input id="searchRoom" type="text"
+                        placeholder="Room number">
+                </div>
+
+                <div class="search-buttons">
+                    <button class="btn-primary" onclick="searchBookings()">
+                        Search
+                    </button>
+                    <button class="btn-light" onclick="clearSearch()">
+                        Clear
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- TABLE -->
+            <div class="table-info">
+                <span>All Reservations</span>
+                <span id="recordCount">0 records</span>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>BOOKING ID</th>
+                            <th>GUEST</th>
+                            <th>CONTACT</th>
+                            <th>ROOM</th>
+                            <th>CHECK-IN</th>
+                            <th>CHECK-OUT</th>
+                            <th>GUESTS</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="bookingData">
+                        <tr>
+                            <td colspan="9" class="empty-state">
+                                Loading reservations...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
 
         <footer>
-            <p>Hotel Booking Management System | Spring Boot REST API</p>
+            <span>© 2026 GrandStay Hotel Management</span>
+            <span>Reservation Administration System</span>
         </footer>
 
-    </div>
+    </main>
 
-    <script src="script.js"></script>
+</div>
+
+<script src="script.js"></script>
 
 </body>
 </html>
